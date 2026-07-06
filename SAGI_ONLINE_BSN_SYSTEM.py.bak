@@ -1,0 +1,1204 @@
+import tkinter as tk
+from home import homepage
+from tkinter import ttk, messagebox
+from services import ServicesPage
+from about import AboutPage
+from contact import ContactPage
+from dashboard import Dashboard
+
+Dashboard(self.master)
+from auth import LoginWindow
+
+def show_about(self):
+
+    self.clear_page()
+
+    AboutPage(self.main_frame).pack(fill="both",expand=True)
+
+
+def show_contact(self):
+
+    self.clear_page()
+
+    ContactPage(self.main_frame).pack(fill="both",expand=True)
+
+
+def login_window(self):
+
+    LoginWindow(self)
+
+# ----------------------------
+# Main Application
+# ----------------------------
+current show_services() method with:
+def show_services(self):
+
+    self.clear_page()
+
+    page = ServicesPage(self.main_frame)
+
+    page.pack(fill="both", expand=True)
+
+def show_home(self):
+    self.clear_page()
+
+    page = HomePage(self.main_frame)
+    page.pack(fill="both", expand=True)
+
+class SAGIApp(tk.Tk):
+    def __init__(self):
+        super().__init__()
+
+        self.title("SAGI - Agro & Tech")
+        self.geometry("1200x700")
+        self.minsize(1000, 650)
+        self.configure(bg="#f4f9f4")
+
+        self.create_navigation()
+        self.create_main_area()
+
+        self.show_home()
+
+    # ---------------- Navigation ---------------- #
+
+    def create_navigation(self):
+
+        nav = tk.Frame(self, bg="#15803d", height=60)
+        nav.pack(fill="x")
+
+        title = tk.Label(
+            nav,
+            text="🌱 SAGI",
+            fg="white",
+            bg="#15803d",
+            font=("Segoe UI", 18, "bold")
+        )
+
+        title.pack(side="left", padx=20)
+
+        buttons = [
+            ("Home", self.show_home),
+            ("Services", self.show_services),
+            ("About", self.show_about),
+            ("Contact", self.show_contact),
+            ("Login", self.login_window),
+        ]
+
+        for text, command in buttons:
+            btn = tk.Button(
+                nav,
+                text=text,
+                command=command,
+                bg="#15803d",
+                fg="white",
+                activebackground="#166534",
+                activeforeground="white",
+                bd=0,
+                padx=15,
+                font=("Segoe UI", 11, "bold"),
+                cursor="hand2"
+            )
+
+            btn.pack(side="left", padx=5)
+
+    # ---------------- Main Content ---------------- #
+
+    def create_main_area(self):
+
+        self.main_frame = tk.Frame(
+            self,
+            bg="white"
+        )
+
+        self.main_frame.pack(
+            fill="both",
+            expand=True
+        )
+
+    def clear_page(self):
+
+        for widget in self.main_frame.winfo_children():
+            widget.destroy()
+
+    # ---------------- Pages ---------------- #
+
+    def show_home(self):
+
+        self.clear_page()
+
+        title = tk.Label(
+            self.main_frame,
+            text="Transforming Agriculture & Investment\nwith Technology",
+            font=("Segoe UI", 24, "bold"),
+            bg="white",
+            fg="#166534"
+        )
+
+        title.pack(pady=25)
+
+        subtitle = tk.Label(
+            self.main_frame,
+            text="SAGI provides innovative agro-based services,\ninvestment guidance and technology solutions.",
+            font=("Segoe UI", 13),
+            bg="white"
+        )
+
+        subtitle.pack()
+
+        card_frame = tk.Frame(
+            self.main_frame,
+            bg="white"
+        )
+
+        card_frame.pack(pady=40)
+
+        cards = [
+            "🌱 Agrobase",
+            "📈 Investment",
+            "🎧 Support",
+            "💻 Technology"
+        ]
+
+        for card in cards:
+            frame = tk.Frame(
+                card_frame,
+                bg="#dcfce7",
+                width=180,
+                height=120,
+                relief="ridge",
+                bd=2
+            )
+
+            frame.pack(
+                side="left",
+                padx=15
+            )
+
+            frame.pack_propagate(False)
+
+            tk.Label(
+                frame,
+                text=card,
+                bg="#dcfce7",
+                font=("Segoe UI", 14, "bold")
+            ).pack(expand=True)
+
+    def show_services(self):
+
+        self.clear_page()
+
+        tk.Label(
+            self.main_frame,
+            text="Our Services",
+            font=("Segoe UI", 22, "bold"),
+            bg="white",
+            fg="#166534"
+        ).pack(pady=20)
+
+        services = [
+            ("🌱 Agrobase Services",
+             "Farm management and sustainable agriculture."),
+
+            ("📈 Investment",
+             "Strategic investment guidance."),
+
+            ("🎧 Tech Support",
+             "24/7 software and hardware support."),
+
+            ("💻 Tech Solutions",
+             "Automation, analytics and IoT solutions.")
+        ]
+
+        for title, desc in services:
+            box = tk.LabelFrame(
+                self.main_frame,
+                text=title,
+                padx=15,
+                pady=10
+            )
+
+            box.pack(
+                fill="x",
+                padx=30,
+                pady=10
+            )
+
+            tk.Label(
+                box,
+                text=desc,
+                anchor="w"
+            ).pack(fill="x")
+
+    def show_about(self):
+
+        self.clear_page()
+
+        tk.Label(
+            self.main_frame,
+            text="About SAGI",
+            font=("Segoe UI", 22, "bold"),
+            bg="white",
+            fg="#166534"
+        ).pack(pady=20)
+
+        about = """
+
+SAGI combines agriculture,
+investment and technology
+to help businesses grow.
+
+✔ Expert Team
+
+✔ Sustainable Solutions
+
+✔ Innovation Driven
+
+✔ Trusted Support
+
+"""
+
+        tk.Label(
+            self.main_frame,
+            text=about,
+            justify="left",
+            bg="white",
+            font=("Segoe UI", 13)
+        ).pack(padx=20)
+
+    def show_contact(self):
+
+        self.clear_page()
+
+        tk.Label(
+            self.main_frame,
+            text="Contact Us",
+            font=("Segoe UI", 22, "bold"),
+            bg="white",
+            fg="#166534"
+        ).pack(pady=20)
+
+        fields = {}
+
+        for text in [
+            "Full Name",
+            "Email",
+            "Service"
+        ]:
+            tk.Label(
+                self.main_frame,
+                text=text,
+                bg="white"
+            ).pack()
+
+            entry = tk.Entry(
+                self.main_frame,
+                width=45
+            )
+
+            entry.pack(pady=5)
+
+            fields[text] = entry
+
+        tk.Label(
+            self.main_frame,
+            text="Message",
+            bg="white"
+        ).pack()
+
+        message = tk.Text(
+            self.main_frame,
+            width=50,
+            height=6
+        )
+
+        message.pack()
+
+        def send():
+
+            if fields["Full Name"].get() == "" or fields["Email"].get() == "":
+                messagebox.showerror(
+                    "Error",
+                    "Please complete all required fields."
+                )
+                return
+
+            messagebox.showinfo(
+                "Success",
+                "Thank you! Your message has been received."
+            )
+
+        tk.Button(
+            self.main_frame,
+            text="Send Message",
+            command=send,
+            bg="#16a34a",
+            fg="white",
+            font=("Segoe UI", 11, "bold")
+        ).pack(pady=20)
+
+    # ---------------- Login ---------------- #
+
+    def login_window(self):
+
+        login = tk.Toplevel(self)
+
+        login.title("Login")
+
+        login.geometry("400x300")
+
+        tk.Label(
+            login,
+            text="Login",
+            font=("Segoe UI", 18, "bold")
+        ).pack(pady=15)
+
+        tk.Label(login, text="Email").pack()
+
+        email = tk.Entry(login, width=35)
+
+        email.pack()
+
+        tk.Label(login, text="Password").pack()
+
+        password = tk.Entry(
+            login,
+            show="*",
+            width=35
+        )
+
+        password.pack()
+
+        def login_user():
+            if email.get() == "" or password.get() == "":
+                messagebox.showerror(
+                    "Login",
+                    "Enter email and password."
+                )
+                return
+
+            messagebox.showinfo(
+                "Login",
+                f"Welcome {email.get()}!"
+            )
+
+            login.destroy()
+
+        tk.Button(
+            login,
+            text="Login",
+            command=login_user,
+            bg="#16a34a",
+            fg="white"
+        ).pack(pady=20)
+
+
+# ----------------------------
+# Run Program
+# ----------------------------
+
+if __name__ == "__main__":
+    app = SAGIApp()
+
+    app.mainloop()
+# Main application placeholder
+print('SAGI Tkinter project')
+
+#Home Pageimport tkinter as tk
+
+
+class HomePage(tk.Frame):
+
+    def __init__(self, parent):
+        super().__init__(parent, bg="#f8fafc")
+
+        # ---------------- Hero ---------------- #
+
+        hero = tk.Frame(self, bg="#ecfdf5", pady=30)
+        hero.pack(fill="x")
+
+        title = tk.Label(
+            hero,
+            text="Transforming Agriculture & Investment\nwith Technology",
+            font=("Segoe UI", 26, "bold"),
+            fg="#15803d",
+            bg="#ecfdf5"
+        )
+
+        title.pack(pady=(10, 15))
+
+        subtitle = tk.Label(
+            hero,
+            text="SAGI provides innovative agro-based services,\n"
+                 "investment guidance and technology solutions\n"
+                 "to help your business grow.",
+            font=("Segoe UI", 12),
+            bg="#ecfdf5",
+            fg="#555555",
+            justify="center"
+        )
+
+        subtitle.pack()
+
+        buttons = tk.Frame(hero, bg="#ecfdf5")
+        buttons.pack(pady=20)
+
+        tk.Button(
+            buttons,
+            text="Explore Services",
+            bg="#16a34a",
+            fg="white",
+            font=("Segoe UI", 11, "bold"),
+            padx=15,
+            pady=8,
+            relief="flat",
+            cursor="hand2"
+        ).pack(side="left", padx=10)
+
+        tk.Button(
+            buttons,
+            text="Contact Us",
+            bg="white",
+            fg="#16a34a",
+            font=("Segoe UI", 11, "bold"),
+            padx=15,
+            pady=8,
+            relief="groove",
+            cursor="hand2"
+        ).pack(side="left")
+
+        # ---------------- Service Cards ---------------- #
+
+        cards = tk.Frame(self, bg="#f8fafc")
+        cards.pack(pady=30)
+
+        data = [
+            ("🌱", "Agrobase"),
+            ("📈", "Investment"),
+            ("🎧", "Support"),
+            ("💻", "Technology")
+        ]
+
+        for icon, title in data:
+
+            card = tk.Frame(
+                cards,
+                bg="white",
+                width=180,
+                height=150,
+                bd=1,
+                relief="solid"
+            )
+
+            card.pack(side="left", padx=15)
+
+            card.pack_propagate(False)
+
+            tk.Label(
+                card,
+                text=icon,
+                font=("Segoe UI Emoji", 32),
+                bg="white"
+            ).pack(pady=15)
+
+            tk.Label(
+                card,
+                text=title,
+                font=("Segoe UI", 13, "bold"),
+                bg="white"
+            ).pack()
+
+        # ---------------- Statistics ---------------- #
+
+        stats = tk.Frame(self, bg="#f8fafc")
+        stats.pack(fill="x", pady=25)
+
+        values = [
+            ("500+", "Happy Clients"),
+            ("10+", "Years Experience"),
+            ("98%", "Success Rate"),
+            ("24/7", "Support")
+        ]
+
+        for value, label in values:
+
+            box = tk.Frame(
+                stats,
+                bg="white",
+                width=180,
+                height=90,
+                relief="ridge",
+                bd=1
+            )
+
+            box.pack(side="left", padx=20)
+
+            box.pack_propagate(False)
+
+            tk.Label(
+                box,
+                text=value,
+                font=("Segoe UI", 18, "bold"),
+                fg="#16a34a",
+                bg="white"
+            ).pack(pady=(15, 5))
+
+            tk.Label(
+                box,
+                text=label,
+                font=("Segoe UI", 10),
+                bg="white"
+            ).pack()
+
+#services
+import tkinter as tk
+
+
+class ServicesPage(tk.Frame):
+
+    def __init__(self, parent):
+        super().__init__(parent, bg="#f8fafc")
+
+        title = tk.Label(
+            self,
+            text="Our Comprehensive Services",
+            font=("Segoe UI", 24, "bold"),
+            bg="#f8fafc",
+            fg="#15803d"
+        )
+        title.pack(pady=(20, 10))
+
+        subtitle = tk.Label(
+            self,
+            text="Integrated solutions combining agriculture, investment and technology.",
+            font=("Segoe UI", 11),
+            bg="#f8fafc",
+            fg="#666666"
+        )
+        subtitle.pack(pady=(0, 20))
+
+        cards = tk.Frame(self, bg="#f8fafc")
+        cards.pack()
+
+        services = [
+            (
+                "🌱",
+                "Agrobase Services",
+                "Farm management, crop monitoring, soil analysis and sustainable farming practices."
+            ),
+            (
+                "📈",
+                "General Investment",
+                "Investment planning, portfolio management and business growth strategies."
+            ),
+            (
+                "🎧",
+                "Tech Support",
+                "Professional 24/7 support for software, networking and hardware."
+            ),
+            (
+                "💻",
+                "Tech Solutions",
+                "Automation systems, cloud computing, IoT and business software development."
+            )
+        ]
+
+        for i, (icon, title, desc) in enumerate(services):
+
+            card = tk.Frame(
+                cards,
+                bg="white",
+                width=260,
+                height=220,
+                bd=1,
+                relief="solid"
+            )
+
+            card.grid(
+                row=i // 2,
+                column=i % 2,
+                padx=20,
+                pady=20
+            )
+
+            card.pack_propagate(False)
+
+            tk.Label(
+                card,
+                text=icon,
+                font=("Segoe UI Emoji", 30),
+                bg="white"
+            ).pack(pady=10)
+
+            tk.Label(
+                card,
+                text=title,
+                font=("Segoe UI", 14, "bold"),
+                bg="white"
+            ).pack()
+
+            tk.Label(
+                card,
+                text=desc,
+                wraplength=210,
+                justify="center",
+                bg="white",
+                fg="#555555",
+                font=("Segoe UI", 10)
+            ).pack(pady=10)
+
+            tk.Button(
+                card,
+                text="Learn More",
+                bg="#16a34a",
+                fg="white",
+                relief="flat",
+                cursor="hand2"
+            ).pack(side="bottom", pady=15)
+
+#About
+import tkinter as tk
+
+
+class AboutPage(tk.Frame):
+
+    def __init__(self, parent):
+        super().__init__(parent, bg="#f8fafc")
+
+        tk.Label(
+            self,
+            text="Why Choose SAGI?",
+            font=("Segoe UI", 24, "bold"),
+            fg="#15803d",
+            bg="#f8fafc"
+        ).pack(pady=20)
+
+        text = """
+SAGI combines Agricultural Science,
+Investment Experience and Modern Technology
+to provide sustainable solutions for businesses.
+
+✓ Expert multidisciplinary team
+
+✓ Innovation-driven approach
+
+✓ Commitment to sustainability
+
+✓ Trusted by hundreds of clients
+"""
+
+        tk.Label(
+            self,
+            text=text,
+            justify="left",
+            font=("Segoe UI", 12),
+            bg="#f8fafc"
+        ).pack(padx=40)
+
+        stats = tk.Frame(self, bg="#f8fafc")
+        stats.pack(pady=30)
+
+        values = [
+            ("256 TB", "Data Processed"),
+            ("500+", "Happy Clients"),
+            ("98%", "Success Rate"),
+            ("24/7", "Support")
+        ]
+
+        for value, label in values:
+
+            box = tk.Frame(
+                stats,
+                bg="white",
+                width=180,
+                height=90,
+                bd=1,
+                relief="solid"
+            )
+
+            box.pack(side="left", padx=15)
+
+            box.pack_propagate(False)
+
+            tk.Label(
+                box,
+                text=value,
+                font=("Segoe UI", 18, "bold"),
+                fg="#16a34a",
+                bg="white"
+            ).pack(pady=10)
+
+            tk.Label(
+                box,
+                text=label,
+                bg="white"
+            ).pack()
+
+#Contact us
+import tkinter as tk
+from tkinter import messagebox
+
+
+class ContactPage(tk.Frame):
+
+    def __init__(self, parent):
+        super().__init__(parent, bg="#f8fafc")
+
+        tk.Label(
+            self,
+            text="Contact Us",
+            font=("Segoe UI",24,"bold"),
+            bg="#f8fafc",
+            fg="#15803d"
+        ).pack(pady=20)
+
+        form=tk.Frame(self,bg="#f8fafc")
+        form.pack()
+
+        self.entries={}
+
+        fields=[
+            "Full Name",
+            "Email",
+            "Phone Number",
+            "Service"
+        ]
+
+        for field in fields:
+
+            tk.Label(form,text=field,bg="#f8fafc").pack(anchor="w")
+
+            e=tk.Entry(form,width=45)
+
+            e.pack(pady=5)
+
+            self.entries[field]=e
+
+        tk.Label(form,text="Message",bg="#f8fafc").pack(anchor="w")
+
+        self.message=tk.Text(form,width=45,height=6)
+
+        self.message.pack()
+
+        tk.Button(
+            form,
+            text="Send Message",
+            bg="#16a34a",
+            fg="white",
+            font=("Segoe UI",11,"bold"),
+            command=self.send
+        ).pack(pady=20)
+
+    def send(self):
+
+        if self.entries["Full Name"].get()=="":
+            messagebox.showerror("Error","Please enter your name.")
+            return
+
+        if self.entries["Email"].get()=="":
+            messagebox.showerror("Error","Please enter your email.")
+            return
+
+        messagebox.showinfo(
+            "Success",
+            "Your message has been submitted successfully."
+        )
+
+        for e in self.entries.values():
+            e.delete(0,"end")
+
+        self.message.delete("1.0","end")
+
+#Auth
+import tkinter as tk
+from tkinter import messagebox
+
+
+class LoginWindow(tk.Toplevel):
+
+    def __init__(self,parent):
+
+        super().__init__(parent)
+
+        self.title("SAGI Login")
+
+        self.geometry("420x320")
+
+        self.resizable(False,False)
+
+        tk.Label(
+            self,
+            text="Login",
+            font=("Segoe UI",22,"bold"),
+            fg="#15803d"
+        ).pack(pady=20)
+
+        tk.Label(self,text="Email").pack()
+
+        self.email=tk.Entry(self,width=35)
+
+        self.email.pack()
+
+        tk.Label(self,text="Password").pack()
+
+        self.password=tk.Entry(self,width=35,show="*")
+
+        self.password.pack()
+
+        tk.Button(
+            self,
+            text="Login",
+            bg="#16a34a",
+            fg="white",
+            command=self.login
+        ).pack(pady=20)
+
+        tk.Button(
+            self,
+            text="Create New Account",
+            command=self.signup
+        ).pack()
+
+    def login(self):
+
+        if self.email.get()=="" or self.password.get()=="":
+
+            messagebox.showerror(
+                "Login",
+                "Please complete all fields."
+            )
+
+            return
+
+        messagebox.showinfo(
+            "Welcome",
+            "Login Successful!"
+        )
+
+        self.destroy()
+
+    def signup(self):
+
+        SignupWindow(self)
+
+
+class SignupWindow(tk.Toplevel):
+
+    def __init__(self,parent):
+
+        super().__init__(parent)
+
+        self.title("Create Account")
+
+        self.geometry("420x420")
+
+        labels=[
+            "Full Name",
+            "Email",
+            "Password"
+        ]
+
+        self.entries=[]
+
+        tk.Label(
+            self,
+            text="Create Account",
+            font=("Segoe UI",20,"bold"),
+            fg="#15803d"
+        ).pack(pady=20)
+
+        for item in labels:
+
+            tk.Label(self,text=item).pack()
+
+            show="*" if item=="Password" else ""
+
+            e=tk.Entry(self,width=35,show=show)
+
+            e.pack(pady=5)
+
+            self.entries.append(e)
+
+        tk.Button(
+            self,
+            text="Register",
+            bg="#16a34a",
+            fg="white",
+            command=self.register
+        ).pack(pady=20)
+
+    def register(self):
+
+        for e in self.entries:
+
+            if e.get()=="":
+
+                messagebox.showerror(
+                    "Registration",
+                    "Please complete all fields."
+                )
+
+                return
+
+        messagebox.showinfo(
+            "Success",
+            "Account created successfully."
+        )
+
+        self.destroy()
+
+import sqlite3
+
+DB_NAME = "sagi.db"
+
+
+def connect():
+    return sqlite3.connect(DB_NAME)
+
+
+def create_tables():
+
+    conn = connect()
+
+    cur = conn.cursor()
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS users(
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        fullname TEXT,
+
+        email TEXT UNIQUE,
+
+        password TEXT
+
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS contacts(
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        fullname TEXT,
+
+        email TEXT,
+
+        phone TEXT,
+
+        service TEXT,
+
+        message TEXT
+
+    )
+    """)
+
+    conn.commit()
+
+    conn.close()
+
+#Login
+conn = sqlite3.connect("sagi.db")
+
+cur = conn.cursor()
+
+cur.execute(
+    "SELECT * FROM users WHERE email=? AND password=?",
+    (
+        self.email.get(),
+        self.password.get()
+    )
+)
+
+user = cur.fetchone()
+
+conn.close()
+
+if user:
+
+    messagebox.showinfo(
+        "Welcome",
+        f"Welcome {user[1]}"
+    )
+
+    self.destroy()
+
+else:
+
+    messagebox.showerror(
+        "Error",
+        "Invalid email or password."
+    )
+
+import sqlite3
+
+conn = sqlite3.connect("sagi.db")
+
+cur = conn.cursor()
+
+cur.execute(
+    "INSERT INTO users(fullname,email,password) VALUES(?,?,?)",
+    (
+        self.entries[0].get(),
+        self.entries[1].get(),
+        self.entries[2].get()
+    )
+)
+
+conn.commit()
+
+conn.close()
+
+messagebox.showinfo(
+    "Success",
+    "Account created successfully."
+)
+
+import sqlite3
+
+conn = sqlite3.connect("sagi.db")
+
+cur = conn.cursor()
+
+cur.execute(
+"""
+INSERT INTO contacts
+(fullname,email,phone,service,message)
+VALUES(?,?,?,?,?)
+""",
+(
+self.entries["Full Name"].get(),
+self.entries["Email"].get(),
+self.entries["Phone Number"].get(),
+self.entries["Service"].get(),
+self.message.get("1.0","end")
+)
+)
+
+conn.commit()
+
+conn.close()
+
+messagebox.showinfo(
+    "Success",
+    "Message sent successfully."
+)
+
+#Admin Database
+import tkinter as tk
+import sqlite3
+
+
+class Dashboard(tk.Toplevel):
+
+    def __init__(self,parent):
+
+        super().__init__(parent)
+
+        self.geometry("700x500")
+
+        self.title("SAGI Dashboard")
+
+        tk.Label(
+            self,
+            text="Registered Users",
+            font=("Segoe UI",18,"bold")
+        ).pack(pady=10)
+
+        box = tk.Listbox(
+            self,
+            width=90,
+            height=20
+        )
+
+        box.pack()
+
+        conn = sqlite3.connect("sagi.db")
+
+        cur = conn.cursor()
+
+        cur.execute("SELECT fullname,email FROM users")
+
+        for user in cur.fetchall():
+
+            box.insert(
+                "end",
+                f"{user[0]}    |    {user[1]}"
+            )
+
+        conn.close()
+
+#Splash
+import tkinter as tk
+
+
+class SplashScreen(tk.Toplevel):
+
+    def __init__(self, parent):
+
+        super().__init__(parent)
+
+        self.overrideredirect(True)
+
+        self.geometry("600x350")
+
+        self.configure(bg="#16a34a")
+
+        tk.Label(
+            self,
+            text="🌱",
+            font=("Segoe UI Emoji", 60),
+            bg="#16a34a",
+            fg="white"
+        ).pack(pady=20)
+
+        tk.Label(
+            self,
+            text="SAGI",
+            font=("Segoe UI", 30, "bold"),
+            bg="#16a34a",
+            fg="white"
+        ).pack()
+
+        tk.Label(
+            self,
+            text="Agro & Technology Solutions",
+            font=("Segoe UI", 14),
+            bg="#16a34a",
+            fg="white"
+        ).pack(pady=10)
+
+        self.after(3000, self.destroy)
+
+#App
+        app = SAGIApp()
+
+        app.withdraw()
+
+        splash = SplashScreen(app)
+
+        app.wait_window(splash)
+
+        app.deiconify()
+
+        app.mainloop()
+Main frame
+
+self.status = tk.Label(
+    self,
+    text="Ready",
+    bg="#15803d",
+    fg="white",
+    anchor="w"
+)
+
+self.status.pack(fill="x", side="bottom")
+def set_status(self, text):
+    self.status.config(text=text)
+    self.set_status("Home Page")
+
+    self.set_status("Services Page")
+
+    self.set_status("About Page")
+
+    self.set_status("Contact Page")
